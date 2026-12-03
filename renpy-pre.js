@@ -301,6 +301,7 @@ Module.preRun = Module.preRun || [ ];
                 if (err) {
                     printMessage("Error syncing IDBFS: " + err);
                     printMessage("The game may not be able to save properly.");
+                    window.alert("Could not load browser save storage. Your game progress may not be saved: " + err);
                 }
 
                 Module.removeRunDependency('initFs');
@@ -311,6 +312,11 @@ Module.preRun = Module.preRun || [ ];
     }
 
     Module.preRun.push(initFs);
+
+    // Wait for the IndexedDB transaction before destroying the game frame.
+    window.flushGameSaves = () => new Promise((resolve, reject) => {
+        FS.syncfs(false, err => err ? reject(err) : resolve());
+    });
 
     // The size of the data and gamezip files.
     let dataSize = 0;

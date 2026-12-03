@@ -66,14 +66,29 @@ function openWindow(name) {
   openTasks.add(name);
   if (name === 'game' && !gameStarted) {
     gameStarted = true;
-    frame.src = 'game.html?v=8';
+    frame.src = 'game.html?v=9';
     document.getElementById('task-status').textContent = 'Running';
   }
   focusWindow(name);
   if (name === 'explorer') renderFiles();
 }
-function closeWindow(name) {
+let gameClosing = false;
+async function closeWindow(name) {
   if (name === 'notepad' && !discardNotepadChanges()) return false;
+  if (name === 'game' && gameStarted) {
+    if (gameClosing) return false;
+    gameClosing = true;
+    try {
+      if (frame.contentWindow.desktopFS && frame.contentWindow.flushGameSaves) {
+        await frame.contentWindow.flushGameSaves();
+      }
+    } catch (error) {
+      gameClosing = false;
+      alert('Could not save game progress to browser storage: ' + error.message + '. The game will stay open so you can try again or export your saves.');
+      return false;
+    }
+    gameClosing = false;
+  }
   windows[name].hidden = true;
   if (name === 'task') document.querySelector('.task-manager-button').hidden = true;
   if (name === 'notepad') { document.querySelector('.notepad-button').hidden = true; resetNotepad(); }
@@ -597,10 +612,12 @@ document.getElementById('prev-month').onclick = () => { calendarDate = new Date(
 document.getElementById('next-month').onclick = () => { calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1); renderCalendar(); };
 
 const shutdownScreen = document.getElementById('shutdown-screen');
-document.getElementById('shutdown').onclick = () => {
+document.getElementById('shutdown').onclick = async () => {
   setStartMenu(false);
-  if (!closeWindow('notepad')) return;
-  Object.keys(windows).filter(name => name !== 'notepad').forEach(closeWindow);
+  if (!await closeWindow('notepad')) return;
+  for (const name of Object.keys(windows).filter(name => name !== 'notepad')) {
+    if (!await closeWindow(name)) return;
+  }
   shutdownScreen.hidden = false;
 };
 document.getElementById('restart-desktop').onclick = () => {

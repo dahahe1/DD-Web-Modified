@@ -53,6 +53,11 @@
     window.desktopRememberRestored(path);
   };
   window.desktopPrepareFiles = () => {
+    // Games without a configured save_directory use game/saves.
+    const saves = '/game/game/saves';
+    const persistentSaves = '/home/web_user/.renpy/ddlc-game-saves';
+    FS.mkdirTree(persistentSaves);
+    if (!FS.analyzePath(saves).exists) FS.symlink(persistentSaves, saves);
     const source = '/desktop-characters';
     const folder = '/game/characters';
     const saved = read(charactersKey, null);
