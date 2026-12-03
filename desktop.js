@@ -66,7 +66,7 @@ function openWindow(name) {
   openTasks.add(name);
   if (name === 'game' && !gameStarted) {
     gameStarted = true;
-    frame.src = 'game.html?v=9';
+    frame.src = 'game.html?v=10';
     document.getElementById('task-status').textContent = 'Running';
   }
   focusWindow(name);

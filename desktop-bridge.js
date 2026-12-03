@@ -84,7 +84,7 @@
     });
     deleted.forEach(path => { try { remove(path); } catch (error) { console.error(error); } });
     window.desktopFS = FS;
-    parent.postMessage('ddlc-files-ready', location.origin);
+    parent.postMessage('ddlc-files-ready', '*');
   };
   const timer = setInterval(() => {
     if (!window.presplashEnd) return;
@@ -92,7 +92,7 @@
     const exit = window.atExit;
     window.atExit = function () {
       snapshot();
-      parent.postMessage('ddlc-game-exited', location.origin);
+      parent.postMessage('ddlc-game-exited', '*');
       return exit();
     };
     const finish = window.presplashEnd;
