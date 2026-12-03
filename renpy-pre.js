@@ -37,6 +37,8 @@ Module.preRun = Module.preRun || [ ];
     let statusDiv = document.getElementById("statusDiv");
     let statusTextDiv = document.getElementById("statusTextDiv");
     let statusProgress = document.getElementById("statusProgress");
+    let loadingPercentage = document.getElementById("loadingPercentage");
+    let loading = true;
 
     // Presplash block
     let presplash = document.getElementById('presplash');
@@ -63,7 +65,7 @@ Module.preRun = Module.preRun || [ ];
      * Hide the status div. Once it's hidden, clears the status text.
      */
     function hideStatus() {
-        if (errorReported) {
+        if (errorReported || loading) {
             return;
         }
 
@@ -100,7 +102,7 @@ Module.preRun = Module.preRun || [ ];
      */
     function startStatusTimeout() {
         cancelStatusTimeout();
-        statusTimeout = setTimeout(hideStatus, STATUS_TIMEOUT);
+        if (!loading) statusTimeout = setTimeout(hideStatus, STATUS_TIMEOUT);
     }
 
     function printCommon(s) {
@@ -168,9 +170,9 @@ Module.preRun = Module.preRun || [ ];
 
         s += "\nMore information may be available in the browser console or contained in the log.";
 
-        printCommon(s);
-
         errorReported = true;
+        statusDiv.classList.add("error");
+        printCommon(s);
 
         try {
             Module.addRunDependency("error");
@@ -202,6 +204,7 @@ Module.preRun = Module.preRun || [ ];
         if (total) {
             statusProgress.value = done;
             statusProgress.max = total;
+            loadingPercentage.textContent = Math.max(0, Math.min(100, Math.round(done / total * 100))) + "%";
             statusProgress.style.display = "block";
         }
 
@@ -268,6 +271,8 @@ Module.preRun = Module.preRun || [ ];
 
     window.presplashEnd = () => {
         presplash.remove();
+        loading = false;
+        statusDiv.classList.add("finished");
         cancelStatusTimeout();
         hideStatus();
     };
@@ -289,6 +294,7 @@ Module.preRun = Module.preRun || [ ];
         // Create the save directory, and mount the IDBFS filesystem.
         try {
             Module.addRunDependency('initFs');
+            FS.writeFile('/main.py', "import os, emscripten\nos.chdir('/game')\nemscripten.run_script('window.desktopPrepareFiles()')\n__file__ = '/game/main.py'\nexec(compile(open(__file__, 'rb').read(), __file__, 'exec'))\n");
             FS.mkdir('/home/web_user/.renpy');
             FS.mount(IDBFS, {}, '/home/web_user/.renpy');
             FS.syncfs(true, (err) => {
@@ -389,6 +395,15 @@ Module.preRun = Module.preRun || [ ];
             }
 
             FS.close(f);
+            const names = ['monika.chr', 'natsuki.chr', 'sayori.chr', 'yuri.chr'];
+            const characters = await Promise.all(names.map(async (name) => {
+                const response = await fetch('game/characters/' + name, { cache: 'no-store' });
+                if (!response.ok) throw new Error('Could not load game/characters/' + name + ': ' + response.status);
+                return new Uint8Array(await response.arrayBuffer());
+            }));
+            FS.mkdirTree('/desktop-characters');
+            names.forEach((name, index) => FS.writeFile('/desktop-characters/' + name, characters[index]));
+            addGameEntry(FS, '/game.zip');
 
         } catch (e) {
             reportError("Could not download game.zip", e);

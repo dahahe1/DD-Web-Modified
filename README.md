@@ -1,4 +1,13 @@
-# dokidokiwebversion
-Doki Doki LIterature Club compiled for renpy web
-Ignore all errors.
-Dan salvato owns all source code. i merely compiled it.
+# Doki Doki Literature Club! Web Port
+
+Run `python -m http.server 8000` from this folder, then open `http://localhost:8000`.
+
+- `index.html`, `desktop.js`, and `desktop.css` provide the desktop.
+- `game.html`, `renpy-pre.js`, `renpy.js`, `renpy.wasm`, `renpy.data`, and `game.zip` run the web build.
+- `game/characters` contains the character files used to initialize the game; `game/images` contains the images downloaded by the web build.
+- `assets/win7` contains desktop artwork, cursors, and sounds.
+- `source` contains the extracted game and Ren'Py source files and the original web launcher. The running web build uses `game.zip`, so changes to `source` do not automatically change the game.
+
+Explorer opens at Computer. Follow Local Disk (C:) > Program Files > Doki Doki Literature Club to reach the running game. Desktop and Downloads are simulated folders, not folders on your PC. Notepad can open and save text files in the simulated Desktop and Downloads folders, and in the running game. Explorer operates on the browser's copy of the game files. Character changes, the Recycle Bin, and Ren'Py saves are stored by the browser; they do not delete or change the files in `game/characters` on disk.
+
+Doki Doki Literature Club! is owned by Team Salvato. This is an unofficial web port.

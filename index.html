@@ -1,233 +1,69 @@
 <!doctype html>
-<html lang="en-us">
-
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <title>Doki Doki Literature Club! (Web Version) (UNOFFICIAL!!!)</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="manifest.json" crossorigin="use-credentials" />
-  <link rel="icon" href="icons/icon-72x72.png" sizes="72x72" type="image/png" />
-  <link rel="icon" href="icons/icon-96x96.png" sizes="96x96" type="image/png" />
-  <link rel="icon" href="icons/icon-128x128.png" sizes="128x128" type="image/png" />
-  <link rel="icon" href="icons/icon-144x144.png" sizes="144x144" type="image/png" />
-  <link rel="icon" href="icons/icon-152x152.png" sizes="152x152" type="image/png" />
-  <link rel="icon" href="icons/icon-192x192.png" sizes="192x192" type="image/png" />
-  <link rel="icon" href="icons/icon-384x384.png" sizes="384x384" type="image/png" />
-  <link rel="icon" href="icons/icon-512x512.png" sizes="512x512" type="image/png" />
-  <!-- ios support -->
-  <link rel="apple-touch-icon" href="icons/icon-72x72.png" sizes="72x72" type="image/png" />
-  <link rel="apple-touch-icon" href="icons/icon-96x96.png" sizes="96x96" type="image/png" />
-  <link rel="apple-touch-icon" href="icons/icon-128x128.png" sizes="128x128" type="image/png" />
-  <link rel="apple-touch-icon" href="icons/icon-144x144.png" sizes="144x144" type="image/png" />
-  <link rel="apple-touch-icon" href="icons/icon-152x152.png" sizes="152x152" type="image/png" />
-  <link rel="apple-touch-icon" href="icons/icon-192x192.png" sizes="192x192" type="image/png" />
-  <link rel="apple-touch-icon" href="icons/icon-384x384.png" sizes="384x384" type="image/png" />
-  <link rel="apple-touch-icon" href="icons/icon-512x512.png" sizes="512x512" type="image/png" />
-
-  <meta name="theme-color" content="#000" />
-
-  <style>
-    html {
-      background: #444;
-      font-family: sans-serif;
-    }
-
-    body, html {
-      overscroll-behavior: none;
-    }
-
-    #canvas, #overlayDiv {
-      position: absolute;
-      top: 0px;
-      left: 0px;
-
-      width: 100%;
-      height: 100%;
-
-      border: 0 none;
-    }
-
-    #canvas {
-      background: #000;
-    }
-
-    .visible {
-      visibility: visible;
-      opacity: 1.0;
-      transition: opacity .1s linear;
-    }
-
-    .hidden {
-      visibility: hidden;
-      opacity: 0;
-      transition: visibility 0s .25s, opacity .25s linear;
-    }
-
-    #statusDiv, #inputDiv {
-      background: rgba(0, 0, 0, 0.75);
-      width: 50%;
-      margin: auto;
-      min-width: 340px;
-      padding: 10px;
-
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-
-      border-radius: 0 0 5px 5px;
-    }
-
-    #statusTextDiv {
-      overflow: auto;
-      max-height: 40vh;
-      color: #ccc;
-      font-size: 14px;
-    }
-
-    #statusProgress {
-      display: none;
-      width: 100%;
-    }
-
-    #inputDiv {
-      width: 65%;
-      padding-left: 10px;
-      padding-right: 20px;
-    }
-
-    #inputPrompt {
-      color: #eee;
-      font-size: 150%;
-      margin-bottom: 1em;
-      margin-top: 1em;
-
-    }
-
-    #inputText {
-      width: 100%;
-      font-size: 175%;
-      padding: 5px;
-      background: inherit;
-      color: #eee;
-    }
-
-    #inputText:focus {
-      color: #ffffff;
-    }
-
-    #ContextContainer {
-      position: absolute;
-      left: 0px;
-      top: 0px;
-      color: white;
-    }
-
-    #ContextContainer.shown {
-      background: rgba(0, 0, 0, 0.5);
-      border-radius: 0px 0px 5px 0px;
-    }
-
-    #ContextButton {
-      text-decoration: none;
-      color: lightgrey;
-      font-size: xx-large;
-      cursor: pointer;
-      user-select: none;
-      -moz-user-select: none;
-      padding: 10px 10px;
-      opacity: .75;
-    }
-
-    #ContextButton:focus {
-      outline: none;
-      color: #ffffff;
-      opacity: 1.0;
-    }
-
-    #ContextMenu a {
-      text-decoration: none;
-      color: lightgrey;
-      background: #444;
-      height: 48px;
-      width: 250px;
-      border-radius: 5px;
-      border: 1px solid lightgrey;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 5px 5px;
-      opacity: 1.0;
-    }
-
-    #ContextMenu a:hover {
-      text-decoration: none;
-      background: #666666;
-      color: #ffffff
-    }
-
-    #presplash {
-        position: absolute;
-        top: 0;
-        left: 0;
-        display: block;
-        margin: auto;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-
-  </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doki Doki Literature Club!</title>
+<link rel="icon" href="icons/icon-72x72.png" type="image/png">
+<link rel="stylesheet" href="https://unpkg.com/7.css@0.18.0/dist/7.css">
+<link rel="stylesheet" href="desktop.css?v=7">
 </head>
-
 <body>
-  <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
-  <div id="overlayDiv"></div>
-
-  <img id="presplash" src="web-presplash.jpg">
-
-  <div id="ContextContainer">
-    <a id="ContextButton">&#8801;</a><br />
-    <div id="ContextMenu" style="display: none;">
-      <input id="ID_SavegamesImport" type="file" onchange="onSavegamesImport(this)" accept="application/zip"
-        style=display:none></input>
-      <a href="javascript:document.getElementById('ID_SavegamesImport').click();">Import Saves</a>
-      <a href="javascript:onSavegamesExport();">Export Saves</a>
-      <a href="javascript:FSDownload('/log.txt', 'text/plain');">Download Log</a>
-      <a href="https://www.renpy.org/" target="_blank">
-          Powered by Ren'Py
-      </a>
-      </span>
+<main id="desktop" aria-label="Desktop" tabindex="0">
+  <div id="selection-box" hidden></div>
+  <div class="desktop-icons">
+    <button class="desktop-icon" data-open="game"><img class="game-icon" alt=""><span>Doki Doki Literature Club!</span></button>
+    <button class="desktop-icon" data-open="explorer"><img src="assets/win7/computer.f1f7f519.webp" alt=""><span>Computer</span></button>
+    <button class="desktop-icon" data-open="bin"><img src="assets/win7/bin.7193a1d7.webp" alt=""><span>Recycle Bin</span></button>
+  </div>
+  <section class="window active glass game-window" id="game-window" hidden>
+    <div class="title-bar"><div class="title-bar-text"><img class="title-icon game-icon" alt=""> Doki Doki Literature Club!</div><div class="title-bar-controls"><button aria-label="Minimize" data-minimize="game"></button><button aria-label="Maximize" data-maximize="game"></button><button aria-label="Close" data-close="game"></button></div></div>
+    <div class="game-body"><iframe id="game-frame" title="Doki Doki Literature Club" allow="autoplay; fullscreen"></iframe></div>
+  </section>
+  <section class="window active glass explorer-window" id="explorer-window" hidden>
+    <div class="title-bar"><div class="title-bar-text"><img class="title-icon" src="assets/win7/folder.677f8e80.webp" alt=""> <span id="explorer-title">Computer</span></div><div class="title-bar-controls"><button aria-label="Minimize" data-minimize="explorer"></button><button aria-label="Maximize" data-maximize="explorer"></button><button aria-label="Close" data-close="explorer"></button></div></div>
+    <div class="explorer-body">
+      <div class="navigation"><div class="explorer-nav"><button id="back" class="explorer-nav-button" aria-label="Back" title="Back" disabled></button><button id="forward" class="explorer-nav-button" aria-label="Forward" title="Forward" disabled></button></div><div class="address"><img id="address-icon" src="assets/win7/computer.f1f7f519.webp" alt=""><div id="address-trail"></div><button id="refresh" aria-label="Refresh" title="Refresh"><img src="assets/win7/fileexplorer-refresh.7f376545.webp" alt=""></button></div><input id="explorer-search" type="search" placeholder="Search Computer" aria-label="Search this folder"></div>
+      <div class="toolbar"><button id="organize">Organize &#9662;</button><button id="delete-file" disabled>Delete</button><button id="restore-file" hidden>Restore this item</button><button id="restore-original" hidden>Restore original</button><button id="empty-bin" hidden>Empty Recycle Bin</button><button id="explorer-view" aria-label="Change view" title="Change view"><img src="assets/win7/view-tiles.c4008351.webp" alt=""></button></div>
+      <div class="explorer-main"><aside><strong>Favorites</strong><button data-location="desktop">Desktop</button><button data-location="downloads">Downloads</button><strong>Computer</strong><button data-location="computer">Computer</button><button data-location="c">Local Disk (C:)</button><strong>Other</strong><button data-location="bin">Recycle Bin</button></aside><div class="files"><div class="columns"><span>Name</span><span>Type</span><span>Size</span></div><div id="file-list" role="listbox" tabindex="0"></div></div></div>
+      <div class="explorer-details"><img id="details-icon" src="assets/win7/computer.f1f7f519.webp" alt=""><div><strong id="details-name">Computer</strong><span id="file-status">0 items</span></div></div>
+    </div>
+  </section>
+  <section class="window active glass notepad-window" id="notepad-window" hidden>
+    <div class="title-bar"><div class="title-bar-text"><img class="title-icon" src="assets/win7/notepad.90e3ce4c.webp" alt=""><span id="notepad-title">Untitled - Notepad</span></div><div class="title-bar-controls"><button aria-label="Minimize" data-minimize="notepad"></button><button aria-label="Maximize" data-maximize="notepad"></button><button aria-label="Close" data-close="notepad"></button></div></div>
+    <div class="notepad-body"><div class="notepad-menu" role="menubar">
+      <div class="notepad-menu-group"><button class="notepad-menu-toggle" aria-haspopup="true">File</button><div class="notepad-dropdown" hidden><button data-notepad="new">New <span>Ctrl+N</span></button><button data-notepad="open">Open... <span>Ctrl+O</span></button><button data-notepad="save">Save <span>Ctrl+S</span></button><button data-notepad="save-as">Save As...</button><hr><button data-notepad="exit">Exit</button></div></div>
+      <div class="notepad-menu-group"><button class="notepad-menu-toggle" aria-haspopup="true">Edit</button><div class="notepad-dropdown" hidden><button data-notepad="undo">Undo <span>Ctrl+Z</span></button><hr><button data-notepad="cut">Cut <span>Ctrl+X</span></button><button data-notepad="copy">Copy <span>Ctrl+C</span></button><button data-notepad="paste">Paste <span>Ctrl+V</span></button><button data-notepad="delete">Delete <span>Del</span></button><hr><button data-notepad="select-all">Select All <span>Ctrl+A</span></button></div></div>
+      <div class="notepad-menu-group"><button class="notepad-menu-toggle" aria-haspopup="true">Format</button><div class="notepad-dropdown" hidden><button data-notepad="wrap" id="notepad-wrap">Word Wrap</button></div></div>
+      <div class="notepad-menu-group"><button class="notepad-menu-toggle" aria-haspopup="true">View</button><div class="notepad-dropdown" hidden><button data-notepad="status" id="notepad-status-toggle">Status Bar</button></div></div>
+    </div><textarea id="notepad-editor" spellcheck="false" aria-label="Notepad text"></textarea><div id="notepad-status">Ln 1, Col 1</div></div>
+  </section>
+  <section class="window active glass task-window" id="task-window" hidden><div class="title-bar"><div class="title-bar-text">Windows Task Manager</div><div class="title-bar-controls"><button aria-label="Minimize" data-minimize="task"></button><button aria-label="Close" data-close="task"></button></div></div><div class="task-body"><div class="tabs">Applications &nbsp;&nbsp;&nbsp; Processes &nbsp;&nbsp;&nbsp; Performance</div><div class="task-list"><b>Task</b><b>Status</b><span>Doki Doki Literature Club!</span><span id="task-status">Not running</span></div><div class="task-actions"><button id="end-task">End Task</button></div></div></section>
+  <div id="start-menu" hidden>
+    <div class="start-left">
+      <div class="start-programs" id="start-programs">
+        <button data-open="game"><img class="game-icon" alt=""><span>Doki Doki Literature Club!</span></button>
+        <button data-open="explorer"><img src="assets/win7/folder.677f8e80.webp" alt=""><span>Windows Explorer</span></button>
+        <button data-open="task"><img src="https://frutigeraeroarchive.org/images/icons/utilities/taskmgr.ico" alt=""><span>Task Manager</span></button><button data-open="notepad"><img src="assets/win7/notepad.90e3ce4c.webp" alt=""><span>Notepad</span></button>
+      </div>
+      <div class="start-search"><input id="start-search" type="search" placeholder="Search programs" aria-label="Search programs"></div>
+    </div>
+    <div class="start-right">
+      <div class="user-picture"><img src="assets/win7/guest.1a7eab2b.webp" alt=""></div>
+      <div class="start-links"><button data-open="explorer">Computer</button><button data-open="bin">Recycle Bin</button><button data-open="task">Task Manager</button></div>
+      <div class="start-power"><button id="shutdown">Shut down</button></div>
     </div>
   </div>
-
-  <div id="statusDiv" class="hidden">
-    <div id="statusTextDiv"></div>
-    <progress id="statusProgress" value="0" max="100"></progress>
-  </div>
-
-  <div id="inputDiv" class="hidden">
-    <form id="inputForm">
-      <div id="inputPrompt"></div>
-      <input id="inputText" type="text">
-    </form>
-  </div>
-
-  <script>
-      // The URL to game.zip, relative to the URL of this file.
-      window.gameZipURL = 'game.zip';
-
-      // Register the service worker.
-      if (navigator.serviceWorker) {
-          if (!navigator.serviceWorker.controller) {
-              navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'all' });
-          }
-      }
-  </script>
-  <script src="renpy-pre.js"></script>
-  <script async type="text/javascript" src="renpy.js"></script>
+  <div id="desktop-menu" class="system-menu" role="menu" hidden><div class="submenu-wrap"><button role="menuitem" aria-haspopup="true">View <span class="menu-arrow">&#9656;</span></button><div class="system-menu submenu" role="menu"><button data-size="large">Large icons</button><button data-size="medium">Medium icons</button><button data-size="small">Small icons</button><hr><button id="show-icons">Show desktop icons</button></div></div><button id="desktop-refresh" role="menuitem">Refresh</button><hr><button id="desktop-computer" role="menuitem">Open Computer</button></div>
+  <div id="icon-menu" class="system-menu" role="menu" hidden><button id="icon-open">Open</button></div>
+  <div id="context-menu" hidden><button id="context-open">Open</button><button id="context-delete">Delete</button></div>
+</main>
+<footer class="taskbar"><button id="start" aria-label="Start" title="Start" aria-expanded="false"><span class="start-orb"></span></button><button class="task-button" data-open="explorer" title="Windows Explorer"><img src="assets/win7/folder.677f8e80.webp" alt="Windows Explorer"></button><button class="task-button" data-open="game" title="Doki Doki Literature Club!"><img class="game-icon" alt="Doki Doki Literature Club!"></button><button class="task-button task-manager-button" data-open="task" title="Windows Task Manager" hidden><img src="https://frutigeraeroarchive.org/images/icons/utilities/taskmgr.ico" alt="Task Manager"></button><button class="task-button notepad-button" data-open="notepad" title="Notepad" hidden><img src="assets/win7/notepad.90e3ce4c.webp" alt="Notepad"></button><div class="tray"><button id="desktop-sound" title="Desktop sounds" aria-label="Mute desktop sounds" aria-pressed="false"><img src="assets/win7/volume-100.fb90d926.webp" alt=""></button><button id="clock-button" aria-label="Date and time" aria-expanded="false"><time id="clock"></time></button></div><button class="show-desktop" title="Show desktop" aria-label="Show desktop"></button></footer>
+<div id="file-dialog-overlay" hidden><section class="window active glass file-dialog" role="dialog" aria-modal="true" aria-labelledby="file-dialog-title"><div class="title-bar"><div class="title-bar-text" id="file-dialog-title">Open</div><div class="title-bar-controls"><button id="file-dialog-close" aria-label="Close"></button></div></div><div class="file-dialog-body"><div class="file-dialog-navigation"><button id="file-dialog-up" aria-label="Up one level">&#8593;</button><div id="file-dialog-path"></div></div><div class="file-dialog-main"><aside><button data-dialog-location="desktop">Desktop</button><button data-dialog-location="downloads">Downloads</button><button data-dialog-location="computer">Computer</button><button data-dialog-location="/game">Doki Doki Literature Club</button></aside><div id="file-dialog-list"></div></div><div class="file-dialog-bottom"><label for="file-dialog-name">File name:</label><input id="file-dialog-name" autocomplete="off"><button id="file-dialog-ok">Open</button><button id="file-dialog-cancel">Cancel</button></div></div></section></div>
+<div id="shutdown-screen" hidden><button id="restart-desktop">Start Windows</button></div>
+<div id="volume-popup" class="tray-popup" hidden><div class="volume-panel"><span>Desktop sounds</span><input id="volume-slider" type="range" min="0" max="100" value="35" aria-label="Desktop sound volume"><button id="mute-desktop" aria-label="Mute desktop sounds"><img src="assets/win7/volume-100.fb90d926.webp" alt=""></button></div></div>
+<div id="calendar-popup" class="tray-popup" hidden><div class="calendar-head"><button id="prev-month" aria-label="Previous month">&#9664;</button><strong id="calendar-title"></strong><button id="next-month" aria-label="Next month">&#9654;</button></div><div class="calendar-grid" id="calendar-grid"></div><div class="calendar-today" id="calendar-today"></div></div>
+<div id="taskbar-menu" class="system-menu" role="menu" hidden><button id="menu-show-desktop">Show the desktop</button><hr><button id="menu-task-manager">Start Task Manager</button></div>
+<script src="desktop.js?v=9"></script>
 </body>
-
 </html>
